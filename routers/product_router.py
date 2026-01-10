@@ -18,7 +18,7 @@ async def create_product(product : Product) -> Product:
     products_db.append(product)
     return product
 
-@router.put("/", status_code=status.HTTP_200_OK) #No debería poderse actualizar el amount, solo sumarse o restarse
+@router.put("/", status_code=status.HTTP_200_OK) 
 async def update_products(product: Product):
 
     found = False
