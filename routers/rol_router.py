@@ -1,11 +1,6 @@
 from fastapi import APIRouter, HTTPException, status
 from models.rol import Rol
-
-rols_db = [
-    Rol(id= 0,name="Administrador", namecode="admin", description="General system admin"),
-    Rol(id= 1, name="Responsable de almacén", namecode="warehouse_manager", description="Responsible for monitoring movements in the warehouse"),
-    Rol(id= 2,name="Usuario", namecode="user", description="This user can consult about products in the warehouse")
-]
+from database_test import rols_db
 
 router = APIRouter(prefix="/rols",
                    tags = ["rols"])

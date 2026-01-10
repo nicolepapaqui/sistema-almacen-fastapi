@@ -1,9 +1,6 @@
 from fastapi import APIRouter, HTTPException, status
 from models.product_log import ProductLog
-
-logs_db = [
-
-]
+from database_test import logs_db
 
 router= APIRouter(prefix="/logs", 
                   tags=["logs"])

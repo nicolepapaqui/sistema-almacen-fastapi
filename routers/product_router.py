@@ -1,25 +1,6 @@
 from fastapi import APIRouter, HTTPException, status
 from models.product import Product
-
-products_db= [
-    Product(id=1,
-            name= "Cable Test",
-            description="Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-            code= "DEF-def-5678",
-            category="cabling",
-            amount= 10,
-            price = 2,
-            state="active"),
-    Product(id=2,
-            name= "Sensor Test",
-            description="Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-            code= "ABC-abc-1234",
-            category="sensors",
-            amount= 3,
-            price = 2,
-            state = "active")
-]
-
+from database_test import products_db
 
 router = APIRouter(prefix=("/products"),
                    tags = ["products"],

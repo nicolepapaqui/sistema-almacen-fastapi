@@ -3,12 +3,8 @@ from sqlmodel import Session
 from database import get_session
 from models.user import User
 from controllers import user_controller
+from database_test import users_db
 
-users_db = [
-    User(id=0, id_rol = 1, name = "Alma Montes", email="almamontes@gmail.com", is_active=True),
-    User(id=1, id_rol = 2, name= "Genaro Cabrera", email="genarocabrera@gmail.com", is_active=True),
-    User(id=2, id_rol = 1, name = "Diego Linares", email="diegolinares@gmail.com", is_active=True)
-]
 
 router = APIRouter(prefix = "/users",
                  tags = ["users"])
