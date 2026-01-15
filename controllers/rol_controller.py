@@ -1,8 +1,7 @@
 from fastapi import HTTPException, status
 from sqlmodel import Session, select
-from database import get_session
 
-from models.rol import Rol
+from models.rol import Rol, RolUpdate
 
 def get_all_rols(db: Session):
     try:
@@ -36,15 +35,21 @@ def create_rol(new_rol: Rol, db: Session):
     except:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Wrong input")
     
-def update_rol(rol: Rol, db: Session):
+def update_rol(id: int, rol: RolUpdate, db: Session):
     try:
-        query = select(Rol).where(Rol.id == id)
-        data = db.exec(query).first()
+        rol_in_db = db.get(Rol, id)
 
-        if data == None:
+        if not rol_in_db:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Rol doesnt exist")
         
-    #TO DO: Actualizar unicamente el campo proporcionado
+        data = rol.model_dump(exclude_unset=True)
+        rol_in_db.sqlmodel_update(data)
+        db.add(rol_in_db)
+        db.commit()
+        db.refresh(rol_in_db)
+
+        return {"message": "Rol succesfully updated", 
+                "data": rol_in_db}
 
     except:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Wrong input")

@@ -6,3 +6,8 @@ class Rol(SQLModel, table=True):
     namecode: str = Field(index=True, max_length=50)
     description : str | None = Field(default=None, max_length=100, description="Description of the rol type")
 
+class RolUpdate(Rol, table=True):
+    name : str | None = None
+    namecode: str | None = None
+    description : str | None = None
+

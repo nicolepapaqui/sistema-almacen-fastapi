@@ -22,17 +22,9 @@ async def search_rol(id: int, db: Session = Depends(get_session)):
 async def create_rol(new_rol: Rol, db: Session= Depends(get_session)):
     return rol_controller.create_rol(new_rol,db)
 
-@router.put("/", status_code=status.HTTP_200_OK)
-async def update_rol(rol: Rol):
+@router.patch("/{id}", status_code=status.HTTP_200_OK)
+async def update_rol(id: int, rol: Rol, db: Session= Depends(get_session)):
+    return rol_controller.update_rol(id, rol, db)
 
-    for index, current_rol in enumerate(rols_db):
-        if current_rol.id == rol.id:
-            rols_db[index] = rol
-            fount = True
-            return "Rol succesfully updated"
-    
-    if not fount:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Rol not found")
-    
 
 
